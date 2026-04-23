@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Your Name — Backend Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f7f5f0;
+    --surface: #ffffff;
+    --text: #1a1a1a;
+    --muted: #6b6b6b;
+    --accent: #1a1a1a;
+    --tag-bg: #efefea;
+    --tag-text: #3a3a3a;
+    --border: #e2e0d8;
+    --mono: 'DM Mono', monospace;
+    --sans: 'DM Sans', sans-serif;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: var(--sans);
+    background: var(--bg);
+    color: var(--text);
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  /* NAV */
+  nav {
+    position: sticky;
+    top: 0;
+    background: rgba(247,245,240,0.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    z-index: 100;
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 52px;
+  }
+
+  nav .logo {
+    font-family: var(--mono);
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text);
+    text-decoration: none;
+    letter-spacing: 0.02em;
+  }
+
+  nav ul {
+    list-style: none;
+    display: flex;
+    gap: 2rem;
+  }
+
+  nav ul a {
+    font-size: 13px;
+    color: var(--muted);
+    text-decoration: none;
+    font-family: var(--mono);
+    transition: color 0.2s;
+    letter-spacing: 0.02em;
+  }
+
+  nav ul a:hover { color: var(--text); }
+
+  /* HERO */
+  .hero {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 80px 2rem 60px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 3rem;
+    align-items: start;
+  }
+
+  .hero-label {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+
+  h1 {
+    font-size: 42px;
+    font-weight: 300;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    margin-bottom: 8px;
+  }
+
+  h1 strong { font-weight: 500; }
+
+  .hero-role {
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 24px;
+  }
+
+  .hero-bio {
+    font-size: 15px;
+    color: var(--muted);
+    max-width: 480px;
+    line-height: 1.8;
+  }
+
+  .hero-photo {
+    width: 120px;
+    height: 120px;
+    border-radius: 4px;
+    background: var(--border);
+    overflow: hidden;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .hero-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .hero-photo-placeholder {
+    font-family: var(--mono);
+    font-size: 28px;
+    font-weight: 500;
+    color: var(--muted);
+  }
+
+  .hero-links {
+    display: flex;
+    gap: 12px;
+    margin-top: 28px;
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    padding: 8px 16px;
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    text-decoration: none;
+    color: var(--text);
+    background: var(--surface);
+    transition: all 0.15s;
+  }
+
+  .btn:hover {
+    background: var(--text);
+    color: var(--bg);
+    border-color: var(--text);
+  }
+
+  .btn.primary {
+    background: var(--text);
+    color: var(--bg);
+    border-color: var(--text);
+  }
+
+  .btn.primary:hover {
+    background: #333;
+  }
+
+  /* MAIN LAYOUT */
+  main {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 0 2rem 80px;
+  }
+
+  /* SECTION */
+  section {
+    margin-bottom: 64px;
+    scroll-margin-top: 70px;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 28px;
+  }
+
+  .section-label {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
+  .section-line {
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* EXPERIENCE CARD */
+  .entry {
+    display: grid;
+    grid-template-columns: 140px 1fr;
+    gap: 0 32px;
+    margin-bottom: 36px;
+    padding-bottom: 36px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .entry:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+  }
+
+  .entry-meta {
+    padding-top: 3px;
+  }
+
+  .entry-date {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+
+  .entry-location {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: #aaa;
+  }
+
+  .entry-title {
+    font-size: 16px;
+    font-weight: 500;
+    margin-bottom: 2px;
+  }
+
+  .entry-company {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 10px;
+  }
+
+  .entry-desc {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.75;
+    margin-bottom: 12px;
+  }
+
+  .entry-desc ul {
+    padding-left: 16px;
+  }
+
+  .entry-desc li {
+    margin-bottom: 4px;
+  }
+
+  /* TAGS */
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 10px;
+  }
+
+  .tag {
+    font-family: var(--mono);
+    font-size: 11px;
+    padding: 3px 9px;
+    background: var(--tag-bg);
+    color: var(--tag-text);
+    border-radius: 2px;
+    letter-spacing: 0.02em;
+  }
+
+  /* SKILLS GRID */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+  }
+
+  .skill-group {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 16px 18px;
+  }
+
+  .skill-group-title {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 12px;
+  }
+
+  .skill-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  /* EDUCATION */
+  .edu-entry {
+    display: grid;
+    grid-template-columns: 140px 1fr;
+    gap: 0 32px;
+    margin-bottom: 28px;
+    padding-bottom: 28px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .edu-entry:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+  }
+
+  /* CONTACT */
+  .contact-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 12px;
+  }
+
+  .contact-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 16px 18px;
+    text-decoration: none;
+    color: var(--text);
+    transition: all 0.15s;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .contact-item:hover {
+    border-color: var(--text);
+    transform: translateY(-1px);
+  }
+
+  .contact-type {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+
+  .contact-value {
+    font-size: 14px;
+    font-weight: 500;
+  }
+
+  /* LANGUAGE */
+  .lang-grid {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .lang-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 14px 20px;
+    min-width: 130px;
+  }
+
+  .lang-name {
+    font-weight: 500;
+    font-size: 15px;
+    margin-bottom: 2px;
+  }
+
+  .lang-level {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 24px 2rem;
+    max-width: 760px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  footer span {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 600px) {
+    h1 { font-size: 28px; }
+    .hero { grid-template-columns: 1fr; gap: 2rem; }
+    .hero-photo { width: 80px; height: 80px; }
+    .entry, .edu-entry { grid-template-columns: 1fr; gap: 4px; }
+    .entry-meta, .edu-entry .entry-meta { display: flex; gap: 12px; margin-bottom: 6px; }
+    nav ul { gap: 1rem; }
+  }
+
+  /* FADE IN */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero { animation: fadeUp 0.5s ease both; }
+  section { animation: fadeUp 0.5s ease both; }
+  section:nth-child(2) { animation-delay: 0.05s; }
+  section:nth-child(3) { animation-delay: 0.10s; }
+  section:nth-child(4) { animation-delay: 0.15s; }
+  section:nth-child(5) { animation-delay: 0.20s; }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="logo">YN.dev</a>
+  <ul>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<div class="hero">
+  <div>
+    <p class="hero-label">Available for opportunities</p>
+    <h1><strong>Your Name</strong></h1>
+    <p class="hero-role">Backend Engineer · Your City, Country</p>
+    <p class="hero-bio">
+      Short bio about yourself — what you do, what you care about, and what kind of work you're looking for. Keep it 2–3 sentences, written in first person.
+    </p>
+    <div class="hero-links">
+      <a href="documents/resume.pdf" class="btn primary" download>Download CV</a>
+      <a href="https://github.com/yourusername" class="btn" target="_blank">GitHub</a>
+      <a href="https://linkedin.com/in/yourusername" class="btn" target="_blank">LinkedIn</a>
+    </div>
+  </div>
+  <div class="hero-photo">
+    <!-- Replace with: <img src="images/photo.jpg" alt="Your Name"> -->
+    <span class="hero-photo-placeholder">YN</span>
+  </div>
+</div>
+
+<main>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <div class="section-header">
+      <span class="section-label">Experience</span>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="entry">
+      <div class="entry-meta">
+        <p class="entry-date">Jan 2024 — Present</p>
+        <p class="entry-location">City, Country</p>
+      </div>
+      <div>
+        <p class="entry-title">Backend Engineer Intern</p>
+        <p class="entry-company">Company Name</p>
+        <div class="entry-desc">
+          <ul>
+            <li>Describe what you did and its impact. Quantify when possible (e.g. reduced latency by 30%).</li>
+            <li>Another key responsibility or achievement.</li>
+            <li>A third bullet if needed.</li>
+          </ul>
+        </div>
+        <div class="tags">
+          <span class="tag">Python</span>
+          <span class="tag">FastAPI</span>
+          <span class="tag">PostgreSQL</span>
+          <span class="tag">Docker</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="entry">
+      <div class="entry-meta">
+        <p class="entry-date">Jun 2023 — Dec 2023</p>
+        <p class="entry-location">City, Country</p>
+      </div>
+      <div>
+        <p class="entry-title">Research Assistant (PIBIC)</p>
+        <p class="entry-company">University Name · CNPq Grant</p>
+        <div class="entry-desc">
+          <ul>
+            <li>Developed a computer vision pipeline in Python for automated structural monitoring of ore tailings dams, enabling early rupture alerts.</li>
+            <li>Applied image processing and anomaly detection techniques for real-time safety monitoring.</li>
+          </ul>
+        </div>
+        <div class="tags">
+          <span class="tag">Python</span>
+          <span class="tag">OpenCV</span>
+          <span class="tag">Computer Vision</span>
+          <span class="tag">NumPy</span>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="section-header">
+      <span class="section-label">Projects</span>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="entry">
+      <div class="entry-meta">
+        <p class="entry-date">2024</p>
+        <p class="entry-location"><a href="https://github.com/yourusername/project-one" style="color:var(--muted);font-family:var(--mono);font-size:11px;" target="_blank">↗ GitHub</a></p>
+      </div>
+      <div>
+        <p class="entry-title">Project One</p>
+        <p class="entry-company">Personal project</p>
+        <div class="entry-desc">
+          Short description of what this project does and why you built it. What problem does it solve?
+        </div>
+        <div class="tags">
+          <span class="tag">Go</span>
+          <span class="tag">Redis</span>
+          <span class="tag">REST API</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="entry">
+      <div class="entry-meta">
+        <p class="entry-date">2023</p>
+        <p class="entry-location"><a href="https://github.com/yourusername/project-two" style="color:var(--muted);font-family:var(--mono);font-size:11px;" target="_blank">↗ GitHub</a></p>
+      </div>
+      <div>
+        <p class="entry-title">Project Two</p>
+        <p class="entry-company">Academic project</p>
+        <div class="entry-desc">
+          Short description of this project. Mention the stack, scale, and what made it interesting or challenging.
+        </div>
+        <div class="tags">
+          <span class="tag">Python</span>
+          <span class="tag">Django</span>
+          <span class="tag">SQLite</span>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- EDUCATION -->
+  <section id="education">
+    <div class="section-header">
+      <span class="section-label">Education</span>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="edu-entry">
+      <div class="entry-meta">
+        <p class="entry-date">2021 — 2025</p>
+        <p class="entry-location">City, Country</p>
+      </div>
+      <div>
+        <p class="entry-title">B.Sc. Computer Engineering</p>
+        <p class="entry-company">Your University Name</p>
+        <div class="entry-desc">
+          Specialization in Software Engineering. Relevant coursework: Distributed Systems, Databases, Algorithms & Data Structures, Computer Networks, Operating Systems.
+        </div>
+        <div class="tags">
+          <span class="tag">GPA: X.X / 10</span>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="section-header">
+      <span class="section-label">Skills</span>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="skills-grid">
+      <div class="skill-group">
+        <p class="skill-group-title">Languages</p>
+        <div class="skill-list">
+          <span class="tag">Python</span>
+          <span class="tag">Java</span>
+          <span class="tag">Go</span>
+          <span class="tag">SQL</span>
+          <span class="tag">Bash</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <p class="skill-group-title">Frameworks</p>
+        <div class="skill-list">
+          <span class="tag">FastAPI</span>
+          <span class="tag">Django</span>
+          <span class="tag">Spring Boot</span>
+          <span class="tag">Node.js</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <p class="skill-group-title">Databases</p>
+        <div class="skill-list">
+          <span class="tag">PostgreSQL</span>
+          <span class="tag">MySQL</span>
+          <span class="tag">Redis</span>
+          <span class="tag">MongoDB</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <p class="skill-group-title">Infrastructure</p>
+        <div class="skill-list">
+          <span class="tag">Docker</span>
+          <span class="tag">Git</span>
+          <span class="tag">Linux</span>
+          <span class="tag">AWS</span>
+          <span class="tag">CI/CD</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LANGUAGES -->
+  <section id="languages">
+    <div class="section-header">
+      <span class="section-label">Languages</span>
+      <div class="section-line"></div>
+    </div>
+    <div class="lang-grid">
+      <div class="lang-item">
+        <p class="lang-name">Portuguese</p>
+        <p class="lang-level">Native</p>
+      </div>
+      <div class="lang-item">
+        <p class="lang-name">English</p>
+        <p class="lang-level">B2 / C1 — TOEIC XXX</p>
+      </div>
+      <div class="lang-item">
+        <p class="lang-name">Spanish</p>
+        <p class="lang-level">Basic — A2</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="section-header">
+      <span class="section-label">Contact</span>
+      <div class="section-line"></div>
+    </div>
+    <div class="contact-grid">
+      <a href="mailto:your@email.com" class="contact-item">
+        <span class="contact-type">Email</span>
+        <span class="contact-value">your@email.com</span>
+      </a>
+      <a href="https://linkedin.com/in/yourusername" class="contact-item" target="_blank">
+        <span class="contact-type">LinkedIn</span>
+        <span class="contact-value">linkedin.com/in/yourusername</span>
+      </a>
+      <a href="https://github.com/yourusername" class="contact-item" target="_blank">
+        <span class="contact-type">GitHub</span>
+        <span class="contact-value">github.com/yourusername</span>
+      </a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <span>Your Name · 2025</span>
+  <span>Last updated: Month 2025</span>
+</footer>
+
+</body>
+</html>
